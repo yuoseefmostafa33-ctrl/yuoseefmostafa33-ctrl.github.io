@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=602173ec-5423-42f3-845c-3420f50b65f9
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product | Saliner Store</title>
+    <meta name="description" content="Product details, sizes and reviews." />
+    <link rel="stylesheet" href="css/style.css?v=20261129" />
+    <!--seo-->
+    <script src="js/i18n.js?v=20261129" defer></script>
+    <script src="js/cart.js?v=20261129" defer></script>
+    <script src="js/common.js?v=20261129" defer></script>
+    <script src="js/product.js?v=20261129" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class='brand' href='/'>Saliner Store</a>
+      <nav aria-label="Main">
+        <a href='/'>Shop</a>
+        <a href='/cart'>Cart (<span id="cart-count">0</span
+          ><span class="visually-hidden"> items</span>)</a
+        >
+        <a id="lang-switch" href="ar/" lang="ar" hreflang="ar">العربية</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <p id="load-error" class="error" role="alert" hidden>
+        <span id="load-error-message"
+          >Sorry, something went wrong. Please refresh and try again.</span
+        >
+        <small id="load-error-details" class="error-details"></small>
+      </p>
+
+      <a class='back' href='/'>&larr; Back to shop</a>
+
+      <article class="product" id="content" data-hide-on-error hidden>
+        <div class="media">
+          <img
+            id="product-image"
+            src=""
+            alt=""
+            width="800"
+            height="1000"
+            decoding="async"
+          />
+        </div>
+
+        <div id="product-info">
+          <h1 id="product-name">Product name</h1>
+          <p class="price">
+            <span data-field="price"></span>
+            <del class="old-price" hidden
+              ><span class="visually-hidden">Was </span
+              ><span data-field="oldPrice"></span
+            ></del>
+          </p>
+          <div class="badges">
+            <span class="badge sale" data-badge="sale" hidden></span>
+            <span class="badge" data-badge="soldout" hidden>Sold out</span>
+          </div>
+          <p class="stars" data-field="rating" hidden></p>
+          <p id="product-description"></p>
+          <ul id="feature-list" class="features"></ul>
+
+          <fieldset class="sizes" id="size-list">
+            <legend>Size</legend>
+          </fieldset>
+          <output id="stock-note" class="stock"></output>
+
+          <button type="button" id="add-to-cart" class="btn block">
+            Add to cart
+          </button>
+          <output id="added-note" class="added"></output>
+
+          <section id="reviews" aria-labelledby="reviews-title" hidden>
+            <h2 id="reviews-title">Reviews</h2>
+            <ul id="review-list" class="reviews"></ul>
+          </section>
+        </div>
+      </article>
+
+      <template id="size-template">
+        <button
+          type="button"
+          class="size-btn"
+          aria-pressed="false"
+          data-field="label"
+        >
+          Size
+        </button>
+      </template>
+
+      <template id="review-template">
+        <li>
+          <strong data-field="author">Customer</strong> &ndash;
+          <span data-field="rating"></span>
+          <p data-field="body"></p>
+        </li>
+      </template>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Customer support:
+        <a id="support-phone" href="tel:+201225669869" dir="ltr">01225669869</a>
+      </p>
+      <p>&copy; Saliner Store</p>
+    </footer>
+
+    <noscript
+      ><p class="notice">
+        Please enable JavaScript to use the store.
+      </p></noscript
+    >
+  </body>
+</html>
+
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="602173ec-5423-42f3-845c-3420f50b65f9" data-app-host="app.netlify.com" data-account-tier="free"></script>

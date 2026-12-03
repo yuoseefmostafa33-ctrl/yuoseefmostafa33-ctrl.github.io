@@ -1,0 +1,40 @@
+name: mirror
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mirror.yml'
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site
+        run: |
+          B=https://saliner-store.netlify.app
+          mkdir -p ar css js images/products
+          for f in index.html cart.html checkout.html order-done.html ar/index.html ar/cart.html ar/checkout.html ar/order-done.html css/style.css js/cart-page.js js/cart.js js/checkout.js js/common.js js/i18n.js js/shop.js js/order-done.js; do curl -fsSL "$B/$f" -o "$f"; done
+          curl -fsSL "$B/images/products/01-black-zip-hoodie.jpg" -o "images/products/01-black-zip-hoodie.jpg"
+          curl -fsSL "$B/images/products/02-black-leather-bomber.jpg" -o "images/products/02-black-leather-bomber.jpg"
+          curl -fsSL "$B/images/products/06-grey-wide-sweatpants-model.jpg" -o "images/products/06-grey-wide-sweatpants-model.jpg"
+          curl -fsSL "$B/images/products/08-white-joggers-details.jpg" -o "images/products/08-white-joggers-details.jpg"
+          curl -fsSL "$B/images/products/10-black-distressed-cap.jpg" -o "images/products/10-black-distressed-cap.jpg"
+          curl -fsSL "$B/images/products/12-white-yes-tank.jpg" -o "images/products/12-white-yes-tank.jpg"
+          curl -fsSL "$B/images/products/13-beige-cap.jpg" -o "images/products/13-beige-cap.jpg"
+          curl -fsSL "$B/images/products/15-grey-hoodie-tracksuit-set.jpg" -o "images/products/15-grey-hoodie-tracksuit-set.jpg"
+          curl -fsSL "$B/images/products/16-black-halfzip-tracksuit-set.jpg" -o "images/products/16-black-halfzip-tracksuit-set.jpg"
+          curl -fsSL "$B/images/products/17-brown-leather-jacket.jpg" -o "images/products/17-brown-leather-jacket.jpg"
+          curl -fsSL "$B/images/products/18-light-blue-shirt-jacket.jpg" -o "images/products/18-light-blue-shirt-jacket.jpg"
+          curl -fsSL "$B/images/products/19-black-waffle-hoodie.jpg" -o "images/products/19-black-waffle-hoodie.jpg"
+          curl -fsSL "$B/images/products/20-white-printed-sweatshirt.jpg" -o "images/products/20-white-printed-sweatshirt.jpg"
+          sed -i '/\.netlify\/scripts\/hud/d' *.html ar/*.html
+          ls -lR . | head -80
+      - name: Commit
+        run: |
+          git config user.name "Youseef Mostafa"
+          git config user.email "yuoseefmostafa33@gmail.com"
+          git add -A
+          git commit -m "Add Saliner store site" || echo nothing
+          git push

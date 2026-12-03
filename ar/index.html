@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=602173ec-5423-42f3-845c-3420f50b65f9
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>سالينر ستور</title>
+    <meta
+      name="description"
+      content="سالينر ستور: هوديز وجاكتات وبناطيل وأطقم ترينج وكابات، نوصّل لجميع محافظات مصر."
+    />
+    <link rel="stylesheet" href="../css/style.css?v=20261129" />
+    <!--seo-->
+    <script src="../js/i18n.js?v=20261129" defer></script>
+    <script src="../js/cart.js?v=20261129" defer></script>
+    <script src="../js/common.js?v=20261129" defer></script>
+    <script src="../js/shop.js?v=20261129" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+    <header class="site-header">
+      <a class='brand' href='/ar/'>سالينر ستور</a>
+      <nav aria-label="القائمة الرئيسية">
+        <a aria-current='page' href='/ar/'>المتجر</a>
+        <a href='/ar/cart'>السلة (<span id="cart-count">0</span
+          ><span class="visually-hidden"> قطعة</span>)</a
+        >
+        <a id="lang-switch" href="../" lang="en" hreflang="en">English</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <p id="load-error" class="error" role="alert" hidden>
+        <span id="load-error-message"
+          >حدث خطأ ما. من فضلك حدّث الصفحة وحاول مرة أخرى.</span
+        >
+        <small id="load-error-details" class="error-details" dir="ltr"></small>
+      </p>
+
+      <h1>المتجر</h1>
+
+      <div class="toolbar">
+        <fieldset
+          id="category-chips"
+          class="chips"
+          aria-label="الأقسام"
+        ></fieldset>
+        <div>
+          <label for="sort">ترتيب حسب</label>
+          <select id="sort">
+            <option value="newest">الأحدث</option>
+            <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+            <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+          </select>
+        </div>
+      </div>
+
+      <output id="result-count" class="count">جاري التحميل&hellip;</output>
+      <ul id="product-grid" class="grid" data-hide-on-error></ul>
+
+      <template id="chip-template">
+        <button
+          type="button"
+          class="chip"
+          aria-pressed="false"
+          data-field="label"
+        >
+          القسم
+        </button>
+      </template>
+
+      <template id="card-template">
+        <li class="card">
+          <a href="#">
+            <div class="media">
+              <img
+                src=""
+                alt=""
+                width="400"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="badges">
+                <span
+                  class="badge sale"
+                  data-badge="sale"
+                  dir="ltr"
+                  hidden
+                ></span>
+                <span class="badge" data-badge="soldout" hidden
+                  >نفدت الكمية</span
+                >
+              </div>
+            </div>
+            <h2 data-field="name">اسم المنتج</h2>
+            <p class="price">
+              <span data-field="price"></span>
+              <del class="old-price" hidden
+                ><span class="visually-hidden">كان </span
+                ><span data-field="oldPrice"></span
+              ></del>
+            </p>
+            <p class="stars" data-field="rating" hidden></p>
+          </a>
+        </li>
+      </template>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        خدمة العملاء:
+        <a id="support-phone" href="tel:+201225669869" dir="ltr">01225669869</a>
+      </p>
+      <p>&copy; سالينر ستور</p>
+    </footer>
+
+    <noscript
+      ><p class="notice">من فضلك فعّل JavaScript لاستخدام المتجر.</p></noscript
+    >
+  </body>
+</html>
+

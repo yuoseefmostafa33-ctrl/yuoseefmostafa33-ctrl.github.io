@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=602173ec-5423-42f3-845c-3420f50b65f9
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your cart | Saliner Store</title>
+    <meta name="description" content="Review the items in your cart." />
+    <link rel="stylesheet" href="css/style.css?v=20261129" />
+    <!--seo-->
+    <script src="js/i18n.js?v=20261129" defer></script>
+    <script src="js/cart.js?v=20261129" defer></script>
+    <script src="js/common.js?v=20261129" defer></script>
+    <script src="js/cart-page.js?v=20261129" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class='brand' href='/'>Saliner Store</a>
+      <nav aria-label="Main">
+        <a href='/'>Shop</a>
+        <a aria-current='page' href='/cart'>Cart (<span id="cart-count">0</span
+          ><span class="visually-hidden"> items</span>)</a
+        >
+        <a id="lang-switch" href="ar/" lang="ar" hreflang="ar">العربية</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <p id="load-error" class="error" role="alert" hidden>
+        <span id="load-error-message"
+          >Sorry, something went wrong. Please refresh and try again.</span
+        >
+        <small id="load-error-details" class="error-details"></small>
+      </p>
+
+      <h1 id="page-title" tabindex="-1">Your cart</h1>
+
+      <div id="empty-cart" hidden>
+        <p>Your cart is empty.</p>
+        <a class='btn' href='/'>Continue shopping</a>
+      </div>
+
+      <div id="cart-content" class="cart" data-hide-on-error hidden>
+        <ul id="cart-lines"></ul>
+
+        <aside class="summary" aria-label="Order summary">
+          <dl>
+            <dt>Subtotal</dt>
+            <dd id="sum-subtotal"></dd>
+            <dt>Shipping</dt>
+            <dd id="sum-shipping"></dd>
+            <dt class="total">Total</dt>
+            <dd id="sum-total" class="total"></dd>
+          </dl>
+          <a class='btn block' href='/checkout'>Checkout</a>
+        </aside>
+      </div>
+
+      <template id="cart-line-template">
+        <li class="cart-line">
+          <img src="" alt="" width="80" height="100" />
+          <h2><a href="#" data-field="name">Product name</a></h2>
+          <p data-field="meta"></p>
+          <div class="cart-actions">
+            <label class="visually-hidden" data-field="qtyLabel" for="qty"
+              >Quantity</label
+            >
+            <input class="qty" id="qty" type="number" min="1" inputmode="numeric" />
+            <strong data-field="lineTotal"></strong>
+            <button type="button" class="link-btn" data-field="removeText">
+              Remove
+            </button>
+          </div>
+        </li>
+      </template>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Customer support:
+        <a id="support-phone" href="tel:+201225669869" dir="ltr">01225669869</a>
+      </p>
+      <p>&copy; Saliner Store</p>
+    </footer>
+
+    <noscript
+      ><p class="notice">
+        Please enable JavaScript to use the store.
+      </p></noscript
+    >
+  </body>
+</html>
+
